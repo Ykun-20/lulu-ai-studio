@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'LULU AI STUDIO — AI Film & Visual Direction',
+  title: 'LULU AI STUDIO — AI影视导演与视觉创作',
   description: 'AI影视导演、AI视觉创作者与品牌视觉内容创作者。',
 };
 
