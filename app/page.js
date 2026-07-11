@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 const projects = [
   {
     id: 'echoes',
@@ -113,7 +115,7 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-media" aria-hidden="true">
-          <img src="/assets/hero-cinema.png" alt="" />
+          <img src={`${basePath}/assets/hero-cinema.png`} alt="" />
           <div className="hero-vignette"></div>
           <div className="hero-glow"></div>
         </div>
@@ -158,7 +160,7 @@ export default function Home() {
           {visibleProjects.map((project, index) => (
             <button className={`project-card ${index === 0 ? 'featured' : ''}`} key={project.id} onClick={() => setActiveProject(project)}>
               <div className="project-image">
-                <img src={project.image} alt={`${project.title} 项目封面`} />
+                <img src={`${basePath}${project.image}`} alt={`${project.title} 项目封面`} />
                 <div className="project-overlay"><span>查看项目</span><Arrow /></div>
                 <span className="project-number">0{projects.indexOf(project) + 1}</span>
               </div>
@@ -173,7 +175,7 @@ export default function Home() {
 
       <section className="about section-pad" id="about">
         <div className="about-visual">
-          <img src="/assets/hero-cinema.png" alt="LULU AI STUDIO 创作视觉" />
+          <img src={`${basePath}/assets/hero-cinema.png`} alt="LULU AI STUDIO 创作视觉" />
           <div className="about-mark">L</div>
           <p>人的审美判断<br/>× 机器的想象能力</p>
         </div>
@@ -224,7 +226,7 @@ export default function Home() {
         <div className="modal" role="dialog" aria-modal="true" aria-label={`${activeProject.title} 项目详情`} onMouseDown={(e) => e.target === e.currentTarget && setActiveProject(null)}>
           <div className="modal-panel">
             <button className="modal-close" onClick={() => setActiveProject(null)} aria-label="关闭项目详情">×</button>
-            <div className="modal-hero"><img src={activeProject.image} alt={`${activeProject.title} 项目视觉`} /><div className="modal-shade"></div><div className="modal-title"><p>{activeProject.category} · {activeProject.year}</p><h2>{activeProject.title}</h2><span>{activeProject.cn}</span></div></div>
+            <div className="modal-hero"><img src={`${basePath}${activeProject.image}`} alt={`${activeProject.title} 项目视觉`} /><div className="modal-shade"></div><div className="modal-title"><p>{activeProject.category} · {activeProject.year}</p><h2>{activeProject.title}</h2><span>{activeProject.cn}</span></div></div>
             <div className="modal-body">
               <div className="modal-intro"><p className="section-label">项目概述</p><h3>{activeProject.intro}</h3></div>
               <div className="modal-info"><div><span>负责内容</span><p>{activeProject.role}</p></div><div><span>核心亮点</span><p>{activeProject.highlight}</p></div></div>
